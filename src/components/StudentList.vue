@@ -142,7 +142,9 @@
               <img
                 :src="detailsModal.student.photo || defaultAvatar(detailsModal.student)"
                 :alt="detailsModal.student.firstName"
-                class="details-avatar"
+                class="details-avatar clickable"
+                title="Click to enlarge"
+                @click="openBigPicture(detailsModal.student)"
                 @error="onImgError($event, detailsModal.student)"
               />
               <h3 class="details-name">
@@ -180,8 +182,53 @@
               </div>
             </div>
 
+            <!-- Academic records — Y3S2 -->
+            <div class="details-section-title">Academic Records — Y3S2</div>
+            <div v-if="detailsModal.student.y3s2 && detailsModal.student.y3s2.length" class="subjects-table-wrap">
+              <table class="subjects-table">
+                <thead>
+                  <tr>
+                    <th>Subject</th>
+                    <th>Score</th>
+                    <th>Assign.</th>
+                    <th>Mid</th>
+                    <th>Final</th>
+                    <th>Att.</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr v-for="(sub, i) in detailsModal.student.y3s2" :key="sub._id || i">
+                    <td class="subj-name">{{ sub.subject || '—' }}</td>
+                    <td>{{ sub.score ?? 0 }}</td>
+                    <td>{{ sub.assigment ?? 0 }}</td>
+                    <td>{{ sub.midterm ?? 0 }}</td>
+                    <td>{{ sub.final ?? 0 }}</td>
+                    <td>{{ sub.attendance ?? 0 }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p v-else class="subjects-empty">No academic records for this student.</p>
+
             <button class="modal-ok purple" @click="closeDetails">Close</button>
           </div>
+        </Transition>
+      </div>
+    </Transition>
+
+    <!-- Big Picture Lightbox -->
+    <Transition name="backdrop-fade">
+      <div v-if="bigPicture.show" class="lightbox-backdrop" @click="closeBigPicture">
+        <button class="lightbox-close" @click.stop="closeBigPicture" aria-label="Close">×</button>
+        <Transition name="modal-pop" appear>
+          <img
+            v-if="bigPicture.show"
+            :src="bigPicture.student.photo || defaultAvatar(bigPicture.student)"
+            :alt="bigPicture.student.firstName"
+            class="lightbox-image"
+            @click.stop
+            @error="onImgError($event, bigPicture.student)"
+          />
         </Transition>
       </div>
     </Transition>
@@ -231,6 +278,8 @@ const confirmModal = reactive({ show: false, studentId: null, studentName: '' })
 const resultModal  = reactive({ show: false, type: 'success', message: '' })
 // Student details modal
 const detailsModal = reactive({ show: false, student: {} })
+// Big picture lightbox
+const bigPicture   = reactive({ show: false, student: {} })
 
 onMounted(() => {
   setTimeout(() => (isMounted.value = true), 30)
@@ -282,6 +331,7 @@ async function fetchStudents() {
       score:         s.score      ?? 0,
       DateOfBirth:   s.DateOfBirth || s.dateOfBirth || null,
       photo:         s.photo      || '',
+      y3s2:          Array.isArray(s.y3s2) ? s.y3s2 : [],
     }))
   } catch (error) {
     console.error('Error fetching students:', error)
@@ -356,6 +406,16 @@ function openDetails(student) {
 
 function closeDetails() {
   detailsModal.show = false
+}
+
+/* ── Big picture lightbox ─────────────────────────────────── */
+function openBigPicture(student) {
+  bigPicture.student = student
+  bigPicture.show = true
+}
+
+function closeBigPicture() {
+  bigPicture.show = false
 }
 </script>
 
@@ -703,7 +763,10 @@ tbody tr:hover { background: rgba(99, 91, 255, 0.04); }
 
 /* ─── Details modal ─────────────────────────────────────── */
 .details-box {
-  width: 380px;
+  width: 440px;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 64px);
+  overflow-y: auto;
   padding: 28px 28px 22px;
   text-align: left;
   position: relative;
@@ -734,6 +797,53 @@ tbody tr:hover { background: rgba(99, 91, 255, 0.04); }
   border: 3px solid #e3e8ef;
   margin: 6px auto 12px;
   display: block;
+}
+.details-avatar.clickable {
+  cursor: zoom-in;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.details-avatar.clickable:hover {
+  transform: scale(1.06);
+  border-color: #635bff;
+  box-shadow: 0 0 0 4px rgba(99, 91, 255, 0.18);
+}
+
+/* ─── Big Picture Lightbox ──────────────────────────────── */
+.lightbox-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(10, 12, 20, 0.85);
+  backdrop-filter: blur(8px);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 1100;
+  cursor: zoom-out;
+  padding: 24px;
+}
+.lightbox-image {
+  max-width: min(90vw, 720px);
+  max-height: 88vh;
+  border-radius: 14px;
+  object-fit: contain;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.08);
+  background: #181b22;
+  cursor: default;
+}
+.lightbox-close {
+  position: absolute;
+  top: 18px; right: 22px;
+  width: 42px; height: 42px;
+  border: none;
+  background: rgba(255,255,255,0.12);
+  color: #ffffff;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: background 0.18s, transform 0.18s;
+  z-index: 1;
+}
+.lightbox-close:hover {
+  background: rgba(255,255,255,0.22);
+  transform: scale(1.06);
 }
 .details-name {
   margin: 0 0 4px;
@@ -785,6 +895,56 @@ tbody tr:hover { background: rgba(99, 91, 255, 0.04); }
   font-size: 12px;
   font-weight: 500;
 }
+
+/* ─── Details: academic records ─────────────────────────── */
+.details-section-title {
+  margin: 18px 0 10px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #6b7280;
+}
+.subjects-table-wrap {
+  overflow-x: auto;
+  border: 1px solid #e3e8ef;
+  border-radius: 8px;
+}
+.subjects-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.subjects-table th {
+  text-align: left;
+  padding: 8px 10px;
+  background: #f6f8fa;
+  color: #6b7280;
+  font-weight: 600;
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  border-bottom: 1px solid #e3e8ef;
+}
+.subjects-table td {
+  padding: 8px 10px;
+  color: #1a1f36;
+  border-bottom: 1px solid #eef1f5;
+  white-space: nowrap;
+}
+.subjects-table tr:last-child td { border-bottom: none; }
+.subjects-table .subj-name { font-weight: 600; }
+.subjects-empty {
+  margin: 0;
+  font-size: 12px;
+  color: #9ca3af;
+  padding: 12px;
+  text-align: center;
+  border: 1px dashed #e3e8ef;
+  border-radius: 8px;
+}
+
 .details-box .modal-ok {
   display: block;
   width: 100%;

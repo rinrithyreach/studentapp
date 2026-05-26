@@ -4,7 +4,7 @@
     <div class="orb orb-2"></div>
 
     <div class="home-container" :class="{ mounted: isMounted }">
-      <!-- Hero Section --> 
+      <!-- Hero Section -->
       <section class="hero anim-item" style="--i: 0">
         <div class="hero-content">
           <div class="brand-logo">
@@ -20,7 +20,14 @@
           </p>
           <div class="hero-actions">
             <button class="primary-btn" @click="$emit('navigate', 'add')">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+              >
                 <line x1="12" y1="5" x2="12" y2="19" />
                 <line x1="5" y1="12" x2="19" y2="12" />
               </svg>
@@ -35,9 +42,20 @@
               <div class="card-header-v">
                 <!-- Vue.js Logo replacing gray avatar -->
                 <div class="v-avatar">
-                  <svg viewBox="0 0 261.76 226.69" xmlns="http://www.w3.org/2000/svg" width="22" height="22">
-                    <path d="M161.096.001l-30.225 52.351L100.647.001H-.005l130.876 226.688L261.749.001z" fill="#41b883"/>
-                    <path d="M161.096.001l-30.225 52.351L100.647.001H52.346l78.325 135.654L209.398.001z" fill="#34495e"/>
+                  <svg
+                    viewBox="0 0 261.76 226.69"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="22"
+                    height="22"
+                  >
+                    <path
+                      d="M161.096.001l-30.225 52.351L100.647.001H-.005l130.876 226.688L261.749.001z"
+                      fill="#41b883"
+                    />
+                    <path
+                      d="M161.096.001l-30.225 52.351L100.647.001H52.346l78.325 135.654L209.398.001z"
+                      fill="#34495e"
+                    />
                   </svg>
                 </div>
                 <div class="v-info">
@@ -59,7 +77,14 @@
 
             <div class="floating-badge badge-1 floating-alt" style="--d: -1s">
               <div class="b-icon">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="3"
+                >
                   <polyline points="20 6 9 17 4 12" />
                 </svg>
               </div>
@@ -80,7 +105,14 @@
       <div class="stats-grid">
         <div class="stat-card anim-item" style="--i: 1">
           <div class="stat-icon purple">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
               <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
               <circle cx="9" cy="7" r="4" />
               <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
@@ -95,7 +127,14 @@
 
         <div class="stat-card anim-item" style="--i: 2">
           <div class="stat-icon green">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
               <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
               <polyline points="22 4 12 14.01 9 11.01" />
             </svg>
@@ -108,8 +147,17 @@
 
         <div class="stat-card anim-item" style="--i: 3">
           <div class="stat-icon blue">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <polygon
+                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+              />
             </svg>
           </div>
           <div class="stat-info">
@@ -188,31 +236,31 @@ async function fetchStats() {
 <style scoped>
 /* ─── Design Tokens (Light) ─────────────────────────────── */
 .stripe-page {
-  --purple:        #635bff;
-  --purple-hover:  #4f46e5;
-  --success:       #0da37f;
+  --purple: #635bff;
+  --purple-hover: #4f46e5;
+  --success: #0da37f;
   --success-light: rgba(13, 163, 127, 0.12);
-  --blue:          #0ea5e9;
+  --blue: #0ea5e9;
 
-  --text-1:    #0f172a;
-  --text-2:    #64748b;
-  --border:    #e2e8f0;
-  --bg:        #f6f9fc;
-  --card-bg:   #ffffff;
+  --text-1: #0f172a;
+  --text-2: #64748b;
+  --border: #e2e8f0;
+  --bg: #f6f9fc;
+  --card-bg: #ffffff;
   --card-soft: rgba(99, 91, 255, 0.04);
-  --muted-bg:  #f1f5f9;
-  --chart-bg:  rgba(99, 91, 255, 0.10);
+  --muted-bg: #f1f5f9;
+  --chart-bg: rgba(99, 91, 255, 0.1);
 
   --shadow-soft: rgba(15, 23, 42, 0.06);
-  --shadow-card: rgba(15, 23, 42, 0.10);
+  --shadow-card: rgba(15, 23, 42, 0.1);
 
-  --orb-1-color: rgba(99, 91, 255, 0.10);
+  --orb-1-color: rgba(99, 91, 255, 0.1);
   --orb-2-color: rgba(13, 163, 127, 0.08);
   --gradient-from: #635bff;
-  --gradient-to:   #9333ea;
-  --bar-fill-from: rgba(99,91,255,0.7);
+  --gradient-to: #9333ea;
+  --bar-fill-from: rgba(99, 91, 255, 0.7);
 
-  --font:     'DM Sans', sans-serif;
+  --font: 'DM Sans', sans-serif;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
   position: relative;
@@ -222,25 +270,27 @@ async function fetchStats() {
   background: var(--bg);
   color: var(--text-1);
   overflow: hidden;
-  transition: background 0.3s ease, color 0.3s ease;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
 }
 
 /* ─── Design Tokens (Dark) ──────────────────────────────── */
-[data-theme="dark"] .stripe-page {
-  --purple:        #8b85ff;
-  --purple-hover:  #a59fff;
-  --success:       #10b981;
+[data-theme='dark'] .stripe-page {
+  --purple: #8b85ff;
+  --purple-hover: #a59fff;
+  --success: #10b981;
   --success-light: rgba(16, 185, 129, 0.18);
-  --blue:          #38bdf8;
+  --blue: #38bdf8;
 
-  --text-1:    #f3f4f6;
-  --text-2:    #9ca3af;
-  --border:    #2a2f3a;
-  --bg:        #0f1115;
-  --card-bg:   #181b22;
+  --text-1: #f3f4f6;
+  --text-2: #9ca3af;
+  --border: #2a2f3a;
+  --bg: #0f1115;
+  --card-bg: #181b22;
   --card-soft: rgba(139, 133, 255, 0.08);
-  --muted-bg:  #232733;
-  --chart-bg:  rgba(139, 133, 255, 0.18);
+  --muted-bg: #232733;
+  --chart-bg: rgba(139, 133, 255, 0.18);
 
   --shadow-soft: rgba(0, 0, 0, 0.35);
   --shadow-card: rgba(0, 0, 0, 0.55);
@@ -248,8 +298,8 @@ async function fetchStats() {
   --orb-1-color: rgba(139, 133, 255, 0.18);
   --orb-2-color: rgba(13, 163, 127, 0.14);
   --gradient-from: #a59fff;
-  --gradient-to:   #c084fc;
-  --bar-fill-from: rgba(139,133,255,0.55);
+  --gradient-to: #c084fc;
+  --bar-fill-from: rgba(139, 133, 255, 0.55);
 }
 
 /* ─── Background Orbs ───────────────────────────────────── */
@@ -288,7 +338,7 @@ async function fetchStats() {
   opacity: 0;
   transform: translateY(24px);
   transition:
-    opacity  0.6s var(--ease-out),
+    opacity 0.6s var(--ease-out),
     transform 0.6s var(--ease-out);
   transition-delay: calc(var(--i) * 110ms);
 }
@@ -298,15 +348,31 @@ async function fetchStats() {
 }
 
 @keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50%       { transform: translateY(-15px); }
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
 }
 @keyframes float-alt {
-  0%, 100% { transform: translate(0, 0); }
-  50%       { transform: translate(10px, -10px); }
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(10px, -10px);
+  }
 }
-.floating     { animation: float     6s ease-in-out infinite; animation-delay: var(--d); }
-.floating-alt { animation: float-alt 7s ease-in-out infinite; animation-delay: var(--d); }
+.floating {
+  animation: float 6s ease-in-out infinite;
+  animation-delay: var(--d);
+}
+.floating-alt {
+  animation: float-alt 7s ease-in-out infinite;
+  animation-delay: var(--d);
+}
 
 /* ─── Hero ──────────────────────────────────────────────── */
 .hero {
@@ -316,7 +382,9 @@ async function fetchStats() {
   gap: 40px;
   padding: 40px 0 80px;
 }
-.hero-content { flex: 1; }
+.hero-content {
+  flex: 1;
+}
 
 .brand-logo {
   display: flex;
@@ -335,7 +403,7 @@ async function fetchStats() {
 .brand-logo img:hover {
   transform: scale(1.06) rotate(-2deg);
 }
-[data-theme="dark"] .brand-logo img {
+[data-theme='dark'] .brand-logo img {
   filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.5));
 }
 
@@ -370,7 +438,10 @@ async function fetchStats() {
 }
 
 /* Buttons */
-.hero-actions { display: flex; gap: 16px; }
+.hero-actions {
+  display: flex;
+  gap: 16px;
+}
 
 .primary-btn {
   background: var(--purple);
@@ -384,16 +455,23 @@ async function fetchStats() {
   display: flex;
   align-items: center;
   gap: 8px;
-  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
-  box-shadow: 0 4px 14px rgba(99, 91, 255, 0.30);
+  transition:
+    background 0.2s,
+    transform 0.2s,
+    box-shadow 0.2s;
+  box-shadow: 0 4px 14px rgba(99, 91, 255, 0.3);
 }
 .primary-btn:hover {
   background: var(--purple-hover);
   transform: translateY(-2px);
   box-shadow: 0 6px 20px rgba(99, 91, 255, 0.38);
 }
-[data-theme="dark"] .primary-btn         { box-shadow: 0 4px 14px rgba(139, 133, 255, 0.30); }
-[data-theme="dark"] .primary-btn:hover   { box-shadow: 0 6px 20px rgba(139, 133, 255, 0.42); }
+[data-theme='dark'] .primary-btn {
+  box-shadow: 0 4px 14px rgba(139, 133, 255, 0.3);
+}
+[data-theme='dark'] .primary-btn:hover {
+  box-shadow: 0 6px 20px rgba(139, 133, 255, 0.42);
+}
 
 .secondary-btn {
   background: var(--card-bg);
@@ -404,7 +482,10 @@ async function fetchStats() {
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    transform 0.2s;
 }
 .secondary-btn:hover {
   background: var(--card-soft);
@@ -439,7 +520,9 @@ async function fetchStats() {
   position: relative;
   z-index: 2;
   border: 1px solid var(--border);
-  transition: background 0.3s ease, border-color 0.3s ease;
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease;
 }
 .card-header-v {
   display: flex;
@@ -458,14 +541,18 @@ async function fetchStats() {
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(65, 184, 131, 0.20);
+  border: 1px solid rgba(65, 184, 131, 0.2);
 }
-[data-theme="dark"] .v-avatar {
-  background: linear-gradient(135deg, rgba(65,184,131,0.18) 0%, rgba(65,184,131,0.08) 100%);
+[data-theme='dark'] .v-avatar {
+  background: linear-gradient(135deg, rgba(65, 184, 131, 0.18) 0%, rgba(65, 184, 131, 0.08) 100%);
   border-color: rgba(65, 184, 131, 0.25);
 }
 
-.v-info { display: flex; flex-direction: column; gap: 6px; }
+.v-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
 .v-line {
   height: 6px;
   background: var(--muted-bg);
@@ -508,7 +595,9 @@ async function fetchStats() {
   transition: height 1s var(--ease-out);
   transition-delay: calc(var(--i) * 0.1s + 0.5s);
 }
-.mounted .v-bar::after { height: 100%; }
+.mounted .v-bar::after {
+  height: 100%;
+}
 
 /* Floating badges */
 .floating-badge {
@@ -526,10 +615,19 @@ async function fetchStats() {
   color: var(--text-1);
   border: 1px solid var(--border);
   white-space: nowrap;
-  transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease;
 }
-.badge-1 { top: -10px;  right:  0px; }
-.badge-2 { bottom: 10px; left: -20px; }
+.badge-1 {
+  top: -10px;
+  right: 0px;
+}
+.badge-2 {
+  bottom: 10px;
+  left: -20px;
+}
 
 .b-icon {
   width: 20px;
@@ -564,7 +662,9 @@ async function fetchStats() {
   transform: translate(-50%, -50%);
   pointer-events: none;
 }
-[data-theme="dark"] .glass-deco { opacity: 0.18; }
+[data-theme='dark'] .glass-deco {
+  opacity: 0.18;
+}
 
 /* ─── Stats ─────────────────────────────────────────────── */
 .stats-grid {
@@ -582,7 +682,11 @@ async function fetchStats() {
   display: flex;
   align-items: center;
   gap: 20px;
-  transition: transform 0.25s var(--ease-out), box-shadow 0.25s, background 0.3s ease, border-color 0.3s ease;
+  transition:
+    transform 0.25s var(--ease-out),
+    box-shadow 0.25s,
+    background 0.3s ease,
+    border-color 0.3s ease;
 }
 .stat-card:hover {
   transform: translateY(-4px);
@@ -597,12 +701,27 @@ async function fetchStats() {
   justify-content: center;
   flex-shrink: 0;
 }
-.stat-icon.purple { background: var(--chart-bg);            color: var(--purple);  }
-.stat-icon.green  { background: var(--success-light);        color: var(--success); }
-.stat-icon.blue   { background: rgba(14, 165, 233, 0.12);   color: var(--blue);    }
-[data-theme="dark"] .stat-icon.blue { background: rgba(56, 189, 248, 0.18); }
+.stat-icon.purple {
+  background: var(--chart-bg);
+  color: var(--purple);
+}
+.stat-icon.green {
+  background: var(--success-light);
+  color: var(--success);
+}
+.stat-icon.blue {
+  background: rgba(14, 165, 233, 0.12);
+  color: var(--blue);
+}
+[data-theme='dark'] .stat-icon.blue {
+  background: rgba(56, 189, 248, 0.18);
+}
 
-.stat-info { display: flex; flex-direction: column; gap: 4px; }
+.stat-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
 .stat-label {
   font-size: 13px;
   color: var(--text-2);
@@ -635,7 +754,11 @@ async function fetchStats() {
   border-radius: 16px;
   border: 1px solid var(--border);
   cursor: pointer;
-  transition: border-color 0.2s, background 0.3s ease, transform 0.2s, box-shadow 0.2s;
+  transition:
+    border-color 0.2s,
+    background 0.3s ease,
+    transform 0.2s,
+    box-shadow 0.2s;
 }
 .feature-item:hover {
   border-color: var(--purple);
@@ -643,7 +766,10 @@ async function fetchStats() {
   transform: translateY(-3px);
   box-shadow: 0 8px 24px var(--shadow-soft);
 }
-.feature-icon { font-size: 32px; margin-bottom: 16px; }
+.feature-icon {
+  font-size: 32px;
+  margin-bottom: 16px;
+}
 .feature-item h4 {
   margin: 0 0 8px;
   font-size: 16px;
@@ -659,12 +785,29 @@ async function fetchStats() {
 
 /* ─── Responsive ────────────────────────────────────────── */
 @media (max-width: 768px) {
-  .hero { flex-direction: column; text-align: center; padding-bottom: 48px; }
-  .brand-logo { justify-content: center; }
-  .hero h1 { font-size: 36px; }
-  .hero-actions { justify-content: center; flex-wrap: wrap; }
-  .hero-visual { display: none; }
-  .stats-grid { grid-template-columns: 1fr; }
-  .features-grid { grid-template-columns: 1fr; }
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    padding-bottom: 48px;
+  }
+  .brand-logo {
+    justify-content: center;
+  }
+  .hero h1 {
+    font-size: 36px;
+  }
+  .hero-actions {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .hero-visual {
+    display: none;
+  }
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
 }
 </style>

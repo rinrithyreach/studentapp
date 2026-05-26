@@ -250,6 +250,61 @@
           </div>
         </div>
 
+        <!-- Section: Academic Records -->
+        <div class="section-label anim-item" style="--i: 15; margin-top: 24px">
+          Academic records — Year 3 Semester 2
+        </div>
+
+        <div class="subjects-wrap anim-item" style="--i: 15">
+          <div v-for="(row, idx) in form.y3s2" :key="idx" class="subject-card">
+            <div class="subject-card-head">
+              <span class="subject-num">Subject {{ idx + 1 }}</span>
+              <button
+                v-if="form.y3s2.length > 1"
+                type="button"
+                class="remove-subject"
+                @click="removeSubject(idx)"
+              >
+                Remove
+              </button>
+            </div>
+            <div class="subject-grid">
+              <div class="form-group full">
+                <label>Subject name</label>
+                <input type="text" v-model="row.subject" placeholder="e.g. Web Dev" />
+              </div>
+              <div class="form-group">
+                <label>Score</label>
+                <input type="number" v-model.number="row.score" placeholder="0 - 100" min="0" max="100" />
+              </div>
+              <div class="form-group">
+                <label>Assignment</label>
+                <input type="number" v-model.number="row.assigment" placeholder="0 - 100" min="0" max="100" />
+              </div>
+              <div class="form-group">
+                <label>Midterm</label>
+                <input type="number" v-model.number="row.midterm" placeholder="0 - 100" min="0" max="100" />
+              </div>
+              <div class="form-group">
+                <label>Final</label>
+                <input type="number" v-model.number="row.final" placeholder="0 - 100" min="0" max="100" />
+              </div>
+              <div class="form-group">
+                <label>Attendance</label>
+                <input type="number" v-model.number="row.attendance" placeholder="0 - 100" min="0" max="100" />
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="add-subject" @click="addSubject">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+            Add subject
+          </button>
+        </div>
+
         <!-- Submit -->
         <button type="submit" class="submit-btn anim-item" style="--i: 16" :disabled="isLoading">
           <Transition name="btn-swap" mode="out-in">
@@ -328,6 +383,17 @@ onMounted(() => {
   setTimeout(() => (isMounted.value = true), 30)
 })
 
+function blankSubject() {
+  return {
+    subject: '',
+    score: 0,
+    assigment: 0,
+    midterm: 0,
+    final: 0,
+    attendance: 0,
+  }
+}
+
 const form = reactive({
   email: '',
   password: '',
@@ -340,7 +406,16 @@ const form = reactive({
   score: 0,
   DateOfBirth: '',
   photo: '',
+  y3s2: [blankSubject()],
 })
+
+function addSubject() {
+  form.y3s2.push(blankSubject())
+}
+
+function removeSubject(idx) {
+  form.y3s2.splice(idx, 1)
+}
 
 // Reset photo error whenever the URL changes
 watch(
@@ -426,6 +501,21 @@ async function submitForm() {
       payload.photo = form.photo.trim()
     }
 
+    // Only include subjects that have a name
+    const subjects = form.y3s2
+      .filter((s) => s.subject.trim())
+      .map((s) => ({
+        subject: s.subject.trim(),
+        score: Number(s.score) || 0,
+        assigment: Number(s.assigment) || 0,
+        midterm: Number(s.midterm) || 0,
+        final: Number(s.final) || 0,
+        attendance: Number(s.attendance) || 0,
+      }))
+    if (subjects.length) {
+      payload.y3s2 = subjects
+    }
+
     const response = await fetch(`${AUTH_API_URL}/register`, {
       method: 'POST',
       headers: {
@@ -448,11 +538,13 @@ async function submitForm() {
       )
       // Reset form
       Object.keys(form).forEach((k) => {
+        if (Array.isArray(form[k])) return
         if (typeof form[k] === 'boolean') form[k] = true
         else if (typeof form[k] === 'number') form[k] = 0
         else form[k] = ''
       })
       form.studentStatus = 'Single'
+      form.y3s2 = [blankSubject()]
       photoError.value = false
     } else {
       triggerPopup(result.message || result.error || 'Registration failed.', 'error')
@@ -765,6 +857,68 @@ select:focus {
   font-size: 13px;
   font-weight: 600;
   color: var(--text-2);
+}
+
+/* ─── Subjects (Academic records) ───────────────────────── */
+.subjects-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.subject-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  background: rgba(99, 91, 255, 0.03);
+}
+.subject-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.subject-num {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-2);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.remove-subject {
+  background: none;
+  border: none;
+  color: var(--error);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 2px 4px;
+  transition: opacity 0.2s;
+}
+.remove-subject:hover {
+  opacity: 0.7;
+}
+.subject-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.add-subject {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: 1px dashed var(--purple);
+  color: var(--purple);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: var(--r);
+  cursor: pointer;
+  transition: 0.2s;
+}
+.add-subject:hover {
+  background: rgba(99, 91, 255, 0.08);
 }
 
 /* ─── Submit ────────────────────────────────────────────── */

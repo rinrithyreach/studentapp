@@ -107,7 +107,62 @@
 
         </div>
 
-        <button type="submit" class="submit-btn anim-item" style="--i:12" :disabled="isLoading">
+        <!-- Section: Academic Records -->
+        <div class="section-label anim-item" style="--i:12">
+          Academic records — Year 3 Semester 2
+        </div>
+
+        <div class="subjects-wrap anim-item" style="--i:12">
+          <div v-for="(row, idx) in form.y3s2" :key="idx" class="subject-card">
+            <div class="subject-card-head">
+              <span class="subject-num">Subject {{ idx + 1 }}</span>
+              <button
+                v-if="form.y3s2.length > 1"
+                type="button"
+                class="remove-subject"
+                @click="removeSubject(idx)"
+              >
+                Remove
+              </button>
+            </div>
+            <div class="subject-grid">
+              <div class="form-group full">
+                <label>Subject name</label>
+                <input type="text" v-model="row.subject" placeholder="e.g. Web Dev" />
+              </div>
+              <div class="form-group">
+                <label>Score</label>
+                <input type="number" v-model.number="row.score" placeholder="0 - 100" min="0" max="100" />
+              </div>
+              <div class="form-group">
+                <label>Assignment</label>
+                <input type="number" v-model.number="row.assigment" placeholder="0 - 100" min="0" max="100" />
+              </div>
+              <div class="form-group">
+                <label>Midterm</label>
+                <input type="number" v-model.number="row.midterm" placeholder="0 - 100" min="0" max="100" />
+              </div>
+              <div class="form-group">
+                <label>Final</label>
+                <input type="number" v-model.number="row.final" placeholder="0 - 100" min="0" max="100" />
+              </div>
+              <div class="form-group">
+                <label>Attendance</label>
+                <input type="number" v-model.number="row.attendance" placeholder="0 - 100" min="0" max="100" />
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="add-subject" @click="addSubject">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+            Add subject
+          </button>
+        </div>
+
+        <button type="submit" class="submit-btn anim-item" style="--i:13" :disabled="isLoading">
           <span v-if="!isLoading" class="btn-inner">Save Changes</span>
           <span v-else class="spinner-white"></span>
         </button>
@@ -156,6 +211,17 @@ const photoError = ref(false)
 
 const API_BASE_URL = STUDENTS_API_URL
 
+function blankSubject() {
+  return {
+    subject: '',
+    score: 0,
+    assigment: 0,
+    midterm: 0,
+    final: 0,
+    attendance: 0,
+  }
+}
+
 const form = reactive({
   email:         '',
   firstName:     '',
@@ -165,8 +231,17 @@ const form = reactive({
   active:        true,
   score:         0,
   DateOfBirth:   '',
-  photo:         ''
+  photo:         '',
+  y3s2:          [blankSubject()]
 })
+
+function addSubject() {
+  form.y3s2.push(blankSubject())
+}
+
+function removeSubject(idx) {
+  form.y3s2.splice(idx, 1)
+}
 
 const popup = reactive({ show: false, message: '', type: 'error' })
 
@@ -201,6 +276,17 @@ async function fetchStudentData() {
       form.score         = s.score         ?? 0
       form.photo         = s.photo         || ''
       if (s.DateOfBirth) form.DateOfBirth  = s.DateOfBirth.split('T')[0]
+
+      if (Array.isArray(s.y3s2) && s.y3s2.length) {
+        form.y3s2 = s.y3s2.map((sub) => ({
+          subject:    sub.subject    || '',
+          score:      sub.score      ?? 0,
+          assigment:  sub.assigment  ?? 0,
+          midterm:    sub.midterm    ?? 0,
+          final:      sub.final      ?? 0,
+          attendance: sub.attendance ?? 0,
+        }))
+      }
     }
   } catch (error) {
     console.error('Fetch Error:', error)
@@ -226,6 +312,18 @@ async function updateForm() {
         : new Date().toISOString()
     }
     if (form.photo.trim()) payload.photo = form.photo.trim()
+
+    // Only include subjects that have a name
+    payload.y3s2 = form.y3s2
+      .filter((s) => s.subject.trim())
+      .map((s) => ({
+        subject:    s.subject.trim(),
+        score:      Number(s.score)      || 0,
+        assigment:  Number(s.assigment)  || 0,
+        midterm:    Number(s.midterm)    || 0,
+        final:      Number(s.final)      || 0,
+        attendance: Number(s.attendance) || 0,
+      }))
 
     const response = await fetch(`${API_BASE_URL}/${props.studentId}`, {
       method:  'PUT',
@@ -407,6 +505,71 @@ select:focus { border-color: var(--purple); box-shadow: 0 0 0 3px var(--focus-ri
 #edit-active-toggle:checked + .toggle-label::after { transform: translateX(18px); background: #ffffff; }
 .toggle-text { font-size: 13px; font-weight: 600; color: var(--text-2); }
 
+/* ─── Section label ─────────────────────────────────────── */
+.section-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--text-2);
+  margin: 28px 0 14px;
+}
+
+/* ─── Subjects (Academic records) ───────────────────────── */
+.subjects-wrap { display: flex; flex-direction: column; gap: 12px; }
+.subject-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  background: rgba(99, 91, 255, 0.03);
+}
+.subject-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.subject-num {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-2);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.remove-subject {
+  background: none;
+  border: none;
+  color: var(--error);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 2px 4px;
+  transition: opacity 0.2s;
+}
+.remove-subject:hover { opacity: 0.7; }
+.subject-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.add-subject {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: 1px dashed var(--purple);
+  color: var(--purple);
+  font-size: 13px;
+  font-weight: 600;
+  font-family: var(--font);
+  padding: 8px 14px;
+  border-radius: var(--r);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.add-subject:hover { background: rgba(99, 91, 255, 0.08); }
+
 /* ─── Submit ────────────────────────────────────────────── */
 .submit-btn { width: 100%; margin-top: 24px; padding: 11px; background: var(--purple); color: white; border: none; border-radius: var(--r); font-size: 14px; font-weight: 600; font-family: var(--font); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: background 0.2s, transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 12px rgba(99,91,255,0.25); }
 .submit-btn:hover:not(:disabled) { background: var(--purple-hover); transform: translateY(-1px); box-shadow: 0 6px 16px rgba(99,91,255,0.32); }
@@ -492,6 +655,7 @@ select:focus { border-color: var(--purple); box-shadow: 0 0 0 3px var(--focus-ri
   .stripe-card  { padding: 24px; }
   .divider      { margin: 0 -24px 24px; }
   .form-grid    { grid-template-columns: 1fr; }
+  .subject-grid { grid-template-columns: 1fr; }
   .form-group.full { grid-column: 1; }
   .card-header  { flex-direction: column; align-items: flex-start; gap: 12px; }
 }
